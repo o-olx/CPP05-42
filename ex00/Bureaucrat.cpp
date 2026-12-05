@@ -1,0 +1,74 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   Bureaucrat.cpp                                     :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
+/*   Updated: 2026/12/05 05:09:36 by ocviller         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
+#include "Bureaucrat.hpp"
+
+Bureaucrat::Bureaucrat() : _name("default"), _grade(150)
+{
+    std::cout << "Default Bureaucrat constructor called\n";
+}
+
+Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
+{
+    if (this->getGrade() < 1)
+        throw (Bureaucrat::GradeTooHighException());
+    if (this->getGrade() > 150)
+        throw (Bureaucrat::GradeTooLowException());
+    std::cout << "Default Bureaucrat " << this->getName() <<  " constructor called\n";
+}
+
+Bureaucrat::Bureaucrat(const Bureaucrat &b) : _name(b._name), _grade(b._grade)
+{
+    std::cout << "Copy constructor called\n";
+}
+
+Bureaucrat& Bureaucrat::operator=(const Bureaucrat &b)
+{
+    this->_grade = b._grade;
+    std::cout << "Copy assignment operator called\n";
+    return (*this);
+}
+
+Bureaucrat::~Bureaucrat()
+{
+    std::cout << "Bureaucrat " << this->getName() << " destructor called\n";
+}
+
+std::string Bureaucrat::getName(void) const
+{
+    return (this->_name);
+}
+
+int Bureaucrat::getGrade(void) const
+{
+    return (this->_grade);
+}
+
+void Bureaucrat::incrementGrade(void)
+{
+    if ((this->getGrade() - 1) < 1)
+        throw (Bureaucrat::GradeTooHighException());
+    this->_grade--;
+}
+
+void Bureaucrat::decrementGrade(void)
+{
+    if ((this->getGrade() + 1) > 150)
+        throw (Bureaucrat::GradeTooLowException());
+    this->_grade++;
+}
+
+std::ostream &operator<<(std::ostream &out, const Bureaucrat &b)
+{
+    out << b.getName() << ", bureaucrat grade " << b.getGrade() << ".\n";
+    return (out);
+}
