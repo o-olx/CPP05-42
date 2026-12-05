@@ -6,13 +6,15 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:39 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/05 05:08:10 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/05 05:32:27 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #pragma once
 
 #include <iostream>
+#include <string>
+#include <exception>
 
 class Bureaucrat
 {

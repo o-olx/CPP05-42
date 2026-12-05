@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/05 05:09:36 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/05 05:31:33 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,7 @@ Bureaucrat::Bureaucrat(std::string name, int grade) : _name(name), _grade(grade)
         throw (Bureaucrat::GradeTooHighException());
     if (this->getGrade() > 150)
         throw (Bureaucrat::GradeTooLowException());
-    std::cout << "Default Bureaucrat " << this->getName() <<  " constructor called\n";
+    std::cout << "Bureaucrat " << this->getName() <<  " constructor called\n";
 }
 
 Bureaucrat::Bureaucrat(const Bureaucrat &b) : _name(b._name), _grade(b._grade)
