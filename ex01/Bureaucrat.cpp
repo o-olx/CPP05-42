@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 16:25:26 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 16:59:35 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,6 +69,11 @@ void Bureaucrat::decrementGrade(void)
 
 void Bureaucrat::signForm(Form &f)
 {
+    if (f.getIsSigned() == true)
+    {
+        std::cout << "Form " << f.getName() << " is already signed.\n";
+        return ;
+    }
     try
     {
         f.beSigned(*this);
