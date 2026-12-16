@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:17:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 12:43:01 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:00:27 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,6 +61,14 @@ int Form::getGradeToSign(void) const
 int Form::getGradeToExec(void) const
 {
     return (this->_gradeToExec);
+}
+
+void Form::beSigned(Bureaucrat &b)
+{
+    if (b.getGrade() <= this->getGradeToSign())
+        this->_isSigned = true;
+    else
+        throw (Form::GradeTooLowException());
 }
 
 std::ostream &operator<<(std::ostream &out, const Form &f)
