@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/05 05:31:33 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:14:47 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -65,6 +65,15 @@ void Bureaucrat::decrementGrade(void)
     if ((this->getGrade() + 1) > 150)
         throw (Bureaucrat::GradeTooLowException());
     this->_grade++;
+}
+
+void Bureaucrat::signForm(Form &f)
+{
+    f.beSigned(*this);
+    if (f.getIsSigned() == true)
+        std::cout << this->getName() << " signed " << f.getName() << "\n";
+    else
+        std::cout << this->getName() << " couldn’t sign " << f.getName() << " because " << "<reason>" << ".\n";
 }
 
 std::ostream &operator<<(std::ostream &out, const Bureaucrat &b)

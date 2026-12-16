@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 15:04:19 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:18:26 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,9 +20,9 @@ int main()
      Form abeilles("petition contre les abeilles", 130, 50);
      std::cout << abeilles << "\n";
      
-     Bureaucrat oce("oce", 129);
+     Bureaucrat oce("oce", 145);
      std::cout << oce << "\n";
-     abeilles.beSigned(oce);
+     oce.signForm(abeilles);
      std::cout << abeilles << "\n";
    }
    catch (std::exception &e)

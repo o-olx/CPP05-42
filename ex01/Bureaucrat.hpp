@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:39 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/05 05:32:27 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 15:15:33 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,9 @@
 #include <iostream>
 #include <string>
 #include <exception>
+#include "Form.hpp"
+
+class Form;
 
 class Bureaucrat
 {
@@ -34,6 +37,8 @@ class Bureaucrat
 
     void incrementGrade(void);
     void decrementGrade(void);
+
+    void signForm(Form &f);
     
     class GradeTooHighException : public std::exception
     {
