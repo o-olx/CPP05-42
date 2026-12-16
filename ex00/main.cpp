@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/05 05:08:22 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/16 12:05:33 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ int main()
 {
    try
    {
-        Bureaucrat oce("oce", 100);
+        Bureaucrat oce("oce", 145);
         std::cout << oce;
         oce.decrementGrade();
         std::cout << oce;
