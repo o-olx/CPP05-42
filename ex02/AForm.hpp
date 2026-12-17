@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:39:41 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 14:36:17 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:17:45 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,6 +43,7 @@ class AForm
     void beSigned(Bureaucrat &b);
     void checkSign(Bureaucrat const &executor) const;
     virtual void execute(Bureaucrat const & executor) const = 0;
+    virtual void print(std::ostream &out) const = 0;
     
     class GradeTooHighException : public std::exception
     {

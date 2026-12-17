@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 15:07:35 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:20:38 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,7 +41,7 @@ int main()
   std::cout << "\n--- THIS IS OUR BUREAUCRAT : ---\n";
   std::cout << oce << "\n";
   
-  AForm *hello = new RobotomyRequestForm("oce");
+  AForm *hello = new PresidentialPardonForm("oce");
   std::cout << "\n--- THIS IS OUR FORM : ---\n";
   std::cout << *hello << "\n";
   

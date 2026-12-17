@@ -96,15 +96,19 @@ void AForm::checkSign(Bureaucrat const &executor) const
     }
 }
 
+void AForm::print(std::ostream &out) const
+{
+    std::string isSigned = "no";
+    if (this->getIsSigned() == true)
+        isSigned = "yes";
+    out << "\n- AForm name : " << this->getName() << "\n";
+    out << "- Is the AForm signed ? : " << isSigned << "\n";
+    out << "- Grade required to sign AForm : " << this->getGradeToSign() << "\n";
+    out << "- Grade required to execute AForm : " << this->getGradeToExec() << "\n";
+}
 
 std::ostream &operator<<(std::ostream &out, const AForm &f)
 {
-    std::string isSigned = "no";
-    if (f.getIsSigned() == true)
-        isSigned = "yes";
-    out << "\n- AForm name : " << f.getName() << "\n";
-    out << "- Is the AForm signed ? : " << isSigned << "\n";
-    out << "- Grade required to sign AForm : " << f.getGradeToSign() << "\n";
-    out << "- Grade required to execute AForm : " << f.getGradeToExec() << "\n";
+    f.print(out);
     return (out);
 }

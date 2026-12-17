@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 14:41:33 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:19:32 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,18 +71,22 @@ void RobotomyRequestForm::beSigned(Bureaucrat &b)
         throw (RobotomyRequestForm::GradeTooLowException());
 }
 
-std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &f)
+void RobotomyRequestForm::print(std::ostream &out) const
 {
     std::string isSigned = "no";
-    if (f.getIsSigned() == true)
+    if (this->getIsSigned() == true)
         isSigned = "yes";
-    out << "\n- RobotomyRequestForm name : " << f.getName() << "\n";
+    out << "\n- RobotomyRequestForm name : " << this->getName() << "\n";
     out << "- Is the RobotomyRequestForm signed ? : " << isSigned << "\n";
-    out << "- Grade required to sign RobotomyRequestForm : " << f.getGradeToSign() << "\n";
-    out << "- Grade required to execute RobotomyRequestForm : " << f.getGradeToExec() << "\n";
-    return (out);
+    out << "- Grade required to sign RobotomyRequestForm : " << this->getGradeToSign() << "\n";
+    out << "- Grade required to execute RobotomyRequestForm : " << this->getGradeToExec() << "\n";
 }
 
+std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &f)
+{
+    f.print(out);
+    return (out);
+}
 
 void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {

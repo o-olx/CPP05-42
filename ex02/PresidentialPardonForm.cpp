@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 14:16:32 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 15:19:05 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -71,15 +71,20 @@ void PresidentialPardonForm::beSigned(Bureaucrat &b)
         throw (PresidentialPardonForm::GradeTooLowException());
 }
 
-std::ostream &operator<<(std::ostream &out, const PresidentialPardonForm &f)
+void PresidentialPardonForm::print(std::ostream &out) const
 {
     std::string isSigned = "no";
-    if (f.getIsSigned() == true)
+    if (this->getIsSigned() == true)
         isSigned = "yes";
-    out << "\n- PresidentialPardonForm name : " << f.getName() << "\n";
+    out << "\n- PresidentialPardonForm name : " << this->getName() << "\n";
     out << "- Is the PresidentialPardonForm signed ? : " << isSigned << "\n";
-    out << "- Grade required to sign PresidentialPardonForm : " << f.getGradeToSign() << "\n";
-    out << "- Grade required to execute PresidentialPardonForm : " << f.getGradeToExec() << "\n";
+    out << "- Grade required to sign PresidentialPardonForm : " << this->getGradeToSign() << "\n";
+    out << "- Grade required to execute PresidentialPardonForm : " << this->getGradeToExec() << "\n";
+}
+
+std::ostream &operator<<(std::ostream &out, const PresidentialPardonForm &f)
+{
+    f.print(out);
     return (out);
 }
 
@@ -88,3 +93,4 @@ void PresidentialPardonForm::execute(Bureaucrat const &executor) const
     std::cout << executor.getName() << "\n\n";
     std::cout << this->getName() << " has been pardoned by Zaphod Beeblebrox.\n";
 }
+
