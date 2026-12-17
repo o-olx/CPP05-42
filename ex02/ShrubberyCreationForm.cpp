@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:59:36 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:11:29 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ ShrubberyCreationForm::ShrubberyCreationForm() : _name("default"), _isSigned(fal
     std::cout << "Default ShrubberyCreationForm constructor called\n";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string name, int gradeToSign, int gradeToExec) : _name(name), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string name) : _name(name), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (ShrubberyCreationForm::GradeTooHighException());
@@ -26,7 +26,7 @@ ShrubberyCreationForm::ShrubberyCreationForm(std::string name, int gradeToSign, 
     std::cout << "ShrubberyCreationForm " << this->getName() <<  " constructor called\n";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &f) : _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &f) : AForm(f), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
 {
     std::cout << "Copy constructor called\n";
 }

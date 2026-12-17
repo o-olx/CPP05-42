@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:22 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:57:46 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:07:20 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ class PresidentialPardonForm : public AForm
         
     public:
     PresidentialPardonForm();
-    PresidentialPardonForm(std::string name, int gradeToSign, int gradeToExec);
+    PresidentialPardonForm(std::string name);
     PresidentialPardonForm(const PresidentialPardonForm &f);
     PresidentialPardonForm& operator=(const PresidentialPardonForm &f);
     ~PresidentialPardonForm();

@@ -6,18 +6,18 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:59:45 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:12:02 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm() : _name("default"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+RobotomyRequestForm::RobotomyRequestForm() : _name("default"), _isSigned(false), _gradeToSign(72), _gradeToExec(45)
 {
     std::cout << "Default RobotomyRequestForm constructor called\n";
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string name, int gradeToSign, int gradeToExec) : _name(name), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+RobotomyRequestForm::RobotomyRequestForm(std::string name) : _name(name), _isSigned(false), _gradeToSign(72), _gradeToExec(45)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (RobotomyRequestForm::GradeTooHighException());
@@ -26,7 +26,7 @@ RobotomyRequestForm::RobotomyRequestForm(std::string name, int gradeToSign, int 
     std::cout << "RobotomyRequestForm " << this->getName() <<  " constructor called\n";
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &f) : _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &f) : AForm(f), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
 {
     std::cout << "Copy constructor called\n";
 }

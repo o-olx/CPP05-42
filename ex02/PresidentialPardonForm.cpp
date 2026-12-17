@@ -6,18 +6,18 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:55:32 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:12:12 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "PresidentialPardonForm.hpp"
 
-PresidentialPardonForm::PresidentialPardonForm() : _name("default"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+PresidentialPardonForm::PresidentialPardonForm() : _name("default"), _isSigned(false), _gradeToSign(25), _gradeToExec(5)
 {
     std::cout << "Default PresidentialPardonForm constructor called\n";
 }
 
-PresidentialPardonForm::PresidentialPardonForm(std::string name, int gradeToSign, int gradeToExec) : _name(name), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+PresidentialPardonForm::PresidentialPardonForm(std::string name) : _name(name), _isSigned(false), _gradeToSign(25), _gradeToExec(5)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (PresidentialPardonForm::GradeTooHighException());
@@ -26,7 +26,7 @@ PresidentialPardonForm::PresidentialPardonForm(std::string name, int gradeToSign
     std::cout << "PresidentialPardonForm " << this->getName() <<  " constructor called\n";
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &f) : _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &f) : AForm(f), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
 {
     std::cout << "Copy constructor called\n";
 }

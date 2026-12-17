@@ -6,12 +6,15 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:44:06 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:15:01 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Bureaucrat.hpp"
 #include "AForm.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 // int main()
 // {
@@ -36,5 +39,6 @@
 int main()
 {
   Bureaucrat oce;
-  //AForm lol;
+  AForm *lol = new RobotomyRequestForm();
+  std::cout << *lol << "\n";
 }

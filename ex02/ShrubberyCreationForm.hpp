@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:32 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:57:27 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:07:36 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ class ShrubberyCreationForm : public AForm
         
     public:
     ShrubberyCreationForm();
-    ShrubberyCreationForm(std::string name, int gradeToSign, int gradeToExec);
+    ShrubberyCreationForm(std::string name);
     ShrubberyCreationForm(const ShrubberyCreationForm &f);
     ShrubberyCreationForm& operator=(const ShrubberyCreationForm &f);
     ~ShrubberyCreationForm();

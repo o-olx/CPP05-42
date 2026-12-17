@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:59:02 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 11:07:30 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ class RobotomyRequestForm : public AForm
         
     public:
     RobotomyRequestForm();
-    RobotomyRequestForm(std::string name, int gradeToSign, int gradeToExec);
+    RobotomyRequestForm(std::string name);
     RobotomyRequestForm(const RobotomyRequestForm &f);
     RobotomyRequestForm& operator=(const RobotomyRequestForm &f);
     ~RobotomyRequestForm();
