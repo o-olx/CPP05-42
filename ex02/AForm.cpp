@@ -1,84 +1,84 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   AForm.cpp                                          :+:      :+:    :+:   */
+/*   AAForm.cpp                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:17:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 17:10:49 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:37:33 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "Form.hpp"
+#include "AForm.hpp"
 
-Form::Form() : _name("default"), _isSigned(false), _gradeToSign(150), _gradeToExec(150)
+AForm::AForm() : _name("default"), _isSigned(false), _gradeToSign(150), _gradeToExec(150)
 {
-    std::cout << "Default Form constructor called\n";
+    std::cout << "Default AForm constructor called\n";
 }
 
-Form::Form(std::string name, int gradeToSign, int gradeToExec) : _name(name), _isSigned(false), _gradeToSign(gradeToSign), _gradeToExec(gradeToExec)
+AForm::AForm(std::string name, int gradeToSign, int gradeToExec) : _name(name), _isSigned(false), _gradeToSign(gradeToSign), _gradeToExec(gradeToExec)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
-        throw (Form::GradeTooHighException());
+        throw (AForm::GradeTooHighException());
     if (this->getGradeToSign() > 150 || this->getGradeToExec() > 150)
-        throw (Form::GradeTooLowException());
-    std::cout << "Form " << this->getName() <<  " constructor called\n";
+        throw (AForm::GradeTooLowException());
+    std::cout << "AForm " << this->getName() <<  " constructor called\n";
 }
 
-Form::Form(const Form &f) : _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+AForm::AForm(const AForm &f) : _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
 {
     std::cout << "Copy constructor called\n";
 }
 
-Form& Form::operator=(const Form &f)
+AForm& AForm::operator=(const AForm &f)
 {
     this->_isSigned = f._isSigned;
     std::cout << "Copy assignment operator called\n";
     return (*this);
 }
 
-Form::~Form()
+AForm::~AForm()
 {
-    std::cout << "Form " << this->getName() << " destructor called\n";
+    std::cout << "AForm " << this->getName() << " destructor called\n";
 }
 
-std::string Form::getName(void) const
+std::string AForm::getName(void) const
 {
     return (this->_name);
 }
 
-bool Form::getIsSigned(void) const
+bool AForm::getIsSigned(void) const
 {
     return (this->_isSigned);
 }
 
-int Form::getGradeToSign(void) const
+int AForm::getGradeToSign(void) const
 {
     return (this->_gradeToSign);
 }
 
-int Form::getGradeToExec(void) const
+int AForm::getGradeToExec(void) const
 {
     return (this->_gradeToExec);
 }
 
-void Form::beSigned(Bureaucrat &b)
+void AForm::beSigned(Bureaucrat &b)
 {
     if (b.getGrade() <= this->getGradeToSign())
         this->_isSigned = true;
     else
-        throw (Form::GradeTooLowException());
+        throw (AForm::GradeTooLowException());
 }
 
-std::ostream &operator<<(std::ostream &out, const Form &f)
+std::ostream &operator<<(std::ostream &out, const AForm &f)
 {
     std::string isSigned = "no";
     if (f.getIsSigned() == true)
         isSigned = "yes";
-    out << "\n- Form name : " << f.getName() << "\n";
-    out << "- Is the form signed ? : " << isSigned << "\n";
-    out << "- Grade required to sign form : " << f.getGradeToSign() << "\n";
-    out << "- Grade required to execute form : " << f.getGradeToExec() << "\n";
+    out << "\n- AForm name : " << f.getName() << "\n";
+    out << "- Is the AForm signed ? : " << isSigned << "\n";
+    out << "- Grade required to sign AForm : " << f.getGradeToSign() << "\n";
+    out << "- Grade required to execute AForm : " << f.getGradeToExec() << "\n";
     return (out);
 }

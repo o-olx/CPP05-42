@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 16:59:35 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 10:38:12 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ void Bureaucrat::decrementGrade(void)
     this->_grade++;
 }
 
-void Bureaucrat::signForm(Form &f)
+void Bureaucrat::signForm(AForm &f)
 {
     if (f.getIsSigned() == true)
     {

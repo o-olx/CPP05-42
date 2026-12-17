@@ -5,8 +5,8 @@
 /*                                                    +:+ +:+         +:+     */
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/12/16 12:17:16 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 17:10:54 by ocviller         ###   ########.fr       */
+/*   Created: 2026/12/17 10:39:41 by ocviller          #+#    #+#             */
+/*   Updated: 2026/12/17 10:43:42 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,7 +19,7 @@
 
 class Bureaucrat;
 
-class Form
+class AForm
 {
     private:
     const std::string _name;
@@ -28,11 +28,12 @@ class Form
     const int _gradeToExec;
         
     public:
-    Form();
-    Form(std::string name, int gradeToSign, int gradeToExec);
-    Form(const Form &f);
-    Form& operator=(const Form &f);
-    ~Form();
+    AForm();
+    AForm(std::string name, int gradeToSign, int gradeToExec);
+    AForm(const AForm &f);
+    AForm& operator=(const AForm &f);
+    virtual ~AForm() = 0;
+    // a regarder
 
     std::string getName(void) const;
     bool getIsSigned(void) const;
@@ -46,7 +47,7 @@ class Form
         public:
         virtual const char* what() const throw()
         {
-            return ("form grade is too high!\n");
+            return ("AForm grade is too high!\n");
         }
     };
     class GradeTooLowException : public std::exception
@@ -54,9 +55,9 @@ class Form
         public:
         virtual const char* what() const throw()
         {
-            return ("form grade is too low!\n");
+            return ("AForm grade is too low!\n");
         }
     };
 };
 
-std::ostream &operator<<(std::ostream &out, const Form &f);
+std::ostream &operator<<(std::ostream &out, const AForm &f);
