@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 15:19:32 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 16:48:38 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -92,7 +92,11 @@ void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {
     this->checkSign(executor);
     srand(static_cast<unsigned int>(time(0)));
-    std::cout << executor.getGrade() << "\n\n";
     int robotize = std::rand() % 2;
-    std::cout << "NOMBRE TEST : " << robotize << "\n";
+
+    std::cout << "/!\\ *Drilling noises* /!\\\n";
+    if (robotize % 2 == 0)
+        std::cout << this->getName() << " has been robotomized successfully\n";
+    else
+        std::cout << "Robotomy failed on " << this->getName() << ". Oops!\n";
 }
