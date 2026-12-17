@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 16:46:10 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 17:01:07 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@
 
 int main()
 {
-  Bureaucrat oce("oce", 12);
+  Bureaucrat oce("oce", 67);
   std::cout << "\n--- THIS IS OUR BUREAUCRAT : ---\n";
   std::cout << oce << "\n";
   
@@ -45,7 +45,10 @@ int main()
   std::cout << "\n--- THIS IS OUR FORM : ---\n";
   std::cout << *hello << "\n";
   
-  std::cout << hello->getGradeToSign() << "\n\n";
+  std::cout << "\n--- OCE TRIES TO SIGN FORM : ---\n";
+  oce.signForm(*hello);
+  std::cout << std::endl;
+
   hello->execute(oce);
   std::cout << std::endl;
 }
