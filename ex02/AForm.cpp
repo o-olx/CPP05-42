@@ -71,29 +71,27 @@ void AForm::beSigned(Bureaucrat &b)
         throw (AForm::GradeTooLowException());
 }
 
-void AForm::execute(Bureaucrat const & executor) const
+bool AForm::execute(Bureaucrat const & executor) const
 {
-    std::cout << "TEST EXECUTE FUNCTION IN AFORM\n";
-    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
-}
-
-void AForm::checkSign(Bureaucrat const &executor) const
-{
-    if (this->getIsSigned() == false)
-    {
-        std::cout << "Form is not signed yet, can't execute.\n";
-        return ;
-    }
     try
     {
+        if (this->getIsSigned() == false)
+            throw AForm::FormNotSigned();
         if (this->getGradeToExec() < executor.getGrade())
             throw Bureaucrat::GradeTooLowException();
     }
     catch (std::exception &e)
     {
         std::cout << "error: can't execute form because " << e.what() << "\n";
-        return ; 
+        return (false); 
     }
+    this->action(executor);
+    return (true);
+}
+
+void AForm::action(Bureaucrat const & executor) const
+{
+    (void)executor;
 }
 
 void AForm::print(std::ostream &out) const

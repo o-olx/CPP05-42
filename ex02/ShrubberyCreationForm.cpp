@@ -6,44 +6,49 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 15:19:52 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:40:19 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : _name("default"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+ShrubberyCreationForm::ShrubberyCreationForm() : _target("default"), _name("ShrubberyCreationForm"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
 {
     std::cout << "Default ShrubberyCreationForm constructor called\n";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string name) : _name(name), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target) : _target(target), _name("ShrubberyCreationForm"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (ShrubberyCreationForm::GradeTooHighException());
     if (this->getGradeToSign() > 150 || this->getGradeToExec() > 150)
         throw (ShrubberyCreationForm::GradeTooLowException());
-    std::cout << "ShrubberyCreationForm " << this->getName() <<  " constructor called\n";
+    std::cout << "ShrubberyCreationForm constructor called\n";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &f) : AForm(f), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+ShrubberyCreationForm::ShrubberyCreationForm(const ShrubberyCreationForm &f) : AForm(f), _target(f._target), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
 {
-    std::cout << "Copy constructor called\n";
+    std::cout << "Copy constructor ShrubberyCreationForm called\n";
 }
 
 ShrubberyCreationForm& ShrubberyCreationForm::operator=(const ShrubberyCreationForm &f)
 {
     this->_isSigned = f._isSigned;
-    std::cout << "Copy assignment operator called\n";
+    std::cout << "Copy assignment operator ShrubberyCreationForm called\n";
     return (*this);
 }
 
 ShrubberyCreationForm::~ShrubberyCreationForm()
 {
-    std::cout << "ShrubberyCreationForm " << this->getName() << " destructor called\n";
+    std::cout << "ShrubberyCreationForm destructor called\n";
 }
 
 std::string ShrubberyCreationForm::getName(void) const
+{
+    return (this->_name);
+}
+
+std::string ShrubberyCreationForm::getTarget(void) const
 {
     return (this->_name);
 }
@@ -76,7 +81,7 @@ void ShrubberyCreationForm::print(std::ostream &out) const
     std::string isSigned = "no";
     if (this->getIsSigned() == true)
         isSigned = "yes";
-    out << "\n- ShrubberyCreationForm name : " << this->getName() << "\n";
+    out << "\n- ShrubberyCreationForm target : " << this->getTarget() << "\n";
     out << "- Is the ShrubberyCreationForm signed ? : " << isSigned << "\n";
     out << "- Grade required to sign ShrubberyCreationForm : " << this->getGradeToSign() << "\n";
     out << "- Grade required to execute ShrubberyCreationForm : " << this->getGradeToExec() << "\n";
@@ -88,7 +93,7 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
     return (out);
 }
 
-void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
+void ShrubberyCreationForm::action(Bureaucrat const &executor) const
 {
     std::cout << "TEST EXECUTE FUNCTION IN SHRUBERRY\n";
     std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";

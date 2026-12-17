@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 10:38:12 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:42:46 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,4 +89,10 @@ std::ostream &operator<<(std::ostream &out, const Bureaucrat &b)
 {
     out << b.getName() << ", bureaucrat grade " << b.getGrade() << ".\n";
     return (out);
+}
+
+void Bureaucrat::executeForm(AForm const &form) const
+{
+    if (form.execute(*this) == true)
+        std::cout << this->getName() << " executed " << form.getName() << "\n";
 }

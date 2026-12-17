@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:32 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 15:20:10 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:37:17 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,9 +18,12 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 
+class Bureaucrat;
+
 class ShrubberyCreationForm : public AForm
 {
     private:
+    const std::string _target;
     const std::string _name;
     bool _isSigned;
     const int _gradeToSign;
@@ -28,19 +31,20 @@ class ShrubberyCreationForm : public AForm
         
     public:
     ShrubberyCreationForm();
-    ShrubberyCreationForm(std::string name);
+    ShrubberyCreationForm(std::string target);
     ShrubberyCreationForm(const ShrubberyCreationForm &f);
     ShrubberyCreationForm& operator=(const ShrubberyCreationForm &f);
     ~ShrubberyCreationForm();
 
     std::string getName(void) const;
+    std::string getTarget(void) const;
     bool getIsSigned(void) const;
     int getGradeToSign(void) const;
     int getGradeToExec(void) const;
 
     void beSigned(Bureaucrat &b);
-    void execute(Bureaucrat const &executor) const;
     void print(std::ostream &out) const;
+    void action(Bureaucrat const & executor) const;
 
     class GradeTooHighException : public std::exception
     {

@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:39 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 17:09:55 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:02:56 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ class Bureaucrat
     void decrementGrade(void);
 
     void signForm(AForm &f);
+    void executeForm(AForm const &form) const;
     
     class GradeTooHighException : public std::exception
     {

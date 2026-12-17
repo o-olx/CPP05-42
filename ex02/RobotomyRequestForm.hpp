@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 15:20:18 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:37:13 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,9 +19,13 @@
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 
+class Bureaucrat;
+
+
 class RobotomyRequestForm : public AForm
 {
     private:
+    const std::string _target;
     const std::string _name;
     bool _isSigned;
     const int _gradeToSign;
@@ -29,20 +33,21 @@ class RobotomyRequestForm : public AForm
         
     public:
     RobotomyRequestForm();
-    RobotomyRequestForm(std::string name);
+    RobotomyRequestForm(std::string target);
     RobotomyRequestForm(const RobotomyRequestForm &f);
     RobotomyRequestForm& operator=(const RobotomyRequestForm &f);
     ~RobotomyRequestForm();
 
     std::string getName(void) const;
+    std::string getTarget(void) const;
     bool getIsSigned(void) const;
     int getGradeToSign(void) const;
     int getGradeToExec(void) const;
 
     void beSigned(Bureaucrat &b);
-    void execute(Bureaucrat const &executor) const;
     void print(std::ostream &out) const;
-    
+    void action(Bureaucrat const & executor) const;
+
     class GradeTooHighException : public std::exception
     {
         public:
