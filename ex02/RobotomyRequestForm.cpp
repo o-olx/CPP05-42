@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 12:08:09 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 14:41:33 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -83,8 +83,12 @@ std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &f)
     return (out);
 }
 
+
 void RobotomyRequestForm::execute(Bureaucrat const &executor) const
 {
-    std::cout << "TEST EXECUTE FUNCTION IN ROBOTOMY\n";
-    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
+    this->checkSign(executor);
+    srand(static_cast<unsigned int>(time(0)));
+    std::cout << executor.getGrade() << "\n\n";
+    int robotize = std::rand() % 2;
+    std::cout << "NOMBRE TEST : " << robotize << "\n";
 }
