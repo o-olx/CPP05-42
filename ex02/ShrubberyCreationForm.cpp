@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 11:11:29 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:08:04 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,10 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
     out << "- Grade required to sign ShrubberyCreationForm : " << f.getGradeToSign() << "\n";
     out << "- Grade required to execute ShrubberyCreationForm : " << f.getGradeToExec() << "\n";
     return (out);
+}
+
+void ShrubberyCreationForm::execute(Bureaucrat const &executor) const
+{
+    std::cout << "TEST EXECUTE FUNCTION IN SHRUBERRY\n";
+    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
 }

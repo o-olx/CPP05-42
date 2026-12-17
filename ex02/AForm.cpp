@@ -71,6 +71,12 @@ void AForm::beSigned(Bureaucrat &b)
         throw (AForm::GradeTooLowException());
 }
 
+void AForm::execute(Bureaucrat const & executor) const
+{
+    std::cout << "TEST EXECUTE FUNCTION IN AFORM\n";
+    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
+}
+
 std::ostream &operator<<(std::ostream &out, const AForm &f)
 {
     std::string isSigned = "no";

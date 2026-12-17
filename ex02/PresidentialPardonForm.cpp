@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 11:12:12 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:08:14 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,4 +81,10 @@ std::ostream &operator<<(std::ostream &out, const PresidentialPardonForm &f)
     out << "- Grade required to sign PresidentialPardonForm : " << f.getGradeToSign() << "\n";
     out << "- Grade required to execute PresidentialPardonForm : " << f.getGradeToExec() << "\n";
     return (out);
+}
+
+void PresidentialPardonForm::execute(Bureaucrat const &executor) const
+{
+    std::cout << "TEST EXECUTE FUNCTION IN PRESIDENT\n";
+    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
 }

@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:22 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 11:07:20 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:05:28 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ class PresidentialPardonForm : public AForm
     int getGradeToExec(void) const;
 
     void beSigned(Bureaucrat &b);
+    void execute(Bureaucrat const &executor) const;
     
     class GradeTooHighException : public std::exception
     {

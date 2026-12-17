@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 11:15:01 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/17 12:10:10 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@
 //    }
 // }
 
-
 int main()
 {
-  Bureaucrat oce;
-  AForm *lol = new RobotomyRequestForm();
-  std::cout << *lol << "\n";
+  Bureaucrat oce("oce", 12);
+  AForm *hello = new PresidentialPardonForm("oce");
+  std::cout << hello->getGradeToSign() << "\n";
+  hello->execute(oce);
 }
