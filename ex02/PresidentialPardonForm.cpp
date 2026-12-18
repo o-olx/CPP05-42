@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 16:26:22 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:06:15 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,9 @@ PresidentialPardonForm::PresidentialPardonForm(std::string target) : AForm("Pres
     std::cout << "PresidentialPardonForm constructor called\n";
 }
 
-PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &f) : AForm(f), _target(f._target), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+PresidentialPardonForm::PresidentialPardonForm(const PresidentialPardonForm &f) : AForm(f), _target(f._target)
 {
     std::cout << "Copy constructor PresidentialPardonForm called\n";
-}
-
-PresidentialPardonForm& PresidentialPardonForm::operator=(const PresidentialPardonForm &f)
-{
-    this->_isSigned = f._isSigned;
-    std::cout << "Copy assignment operator PresidentialPardonForm called\n";
-    return (*this);
 }
 
 PresidentialPardonForm::~PresidentialPardonForm()
@@ -43,37 +36,9 @@ PresidentialPardonForm::~PresidentialPardonForm()
     std::cout << "PresidentialPardonForm destructor called\n";
 }
 
-std::string PresidentialPardonForm::getName(void) const
-{
-    return (this->_name);
-}
-
 std::string PresidentialPardonForm::getTarget(void) const
 {
     return (this->_target);
-}
-
-bool PresidentialPardonForm::getIsSigned(void) const
-{
-    return (this->_isSigned);
-}
-
-int PresidentialPardonForm::getGradeToSign(void) const
-{
-    return (this->_gradeToSign);
-}
-
-int PresidentialPardonForm::getGradeToExec(void) const
-{
-    return (this->_gradeToExec);
-}
-
-void PresidentialPardonForm::beSigned(Bureaucrat &b)
-{
-    if (b.getGrade() <= this->getGradeToSign())
-        this->_isSigned = true;
-    else
-        throw (PresidentialPardonForm::GradeTooLowException());
 }
 
 void PresidentialPardonForm::print(std::ostream &out) const

@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:32 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 16:24:22 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:07:01 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,13 +33,10 @@ class ShrubberyCreationForm : public AForm
     ShrubberyCreationForm& operator=(const ShrubberyCreationForm &f);
     ~ShrubberyCreationForm();
 
-    std::string getName(void) const;
-    std::string getTarget(void) const;
-    bool getIsSigned(void) const;
-    int getGradeToSign(void) const;
-    int getGradeToExec(void) const;
 
-    void beSigned(Bureaucrat &b);
+    std::string getTarget(void) const;
+
+
     void print(std::ostream &out) const;
     void action(Bureaucrat const & executor) const;
 

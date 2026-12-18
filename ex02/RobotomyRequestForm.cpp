@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 16:27:32 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:06:10 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,16 +26,9 @@ RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("RobotomyRe
     std::cout << "RobotomyRequestForm constructor called\n";
 }
 
-RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &f) : AForm(f), _target(f._target), _name(f._name), _isSigned(f._isSigned), _gradeToSign(f._gradeToSign), _gradeToExec(f._gradeToExec)
+RobotomyRequestForm::RobotomyRequestForm(const RobotomyRequestForm &f) : AForm(f), _target(f._target)
 {
     std::cout << "Copy constructor RobotomyRequestForm called\n";
-}
-
-RobotomyRequestForm& RobotomyRequestForm::operator=(const RobotomyRequestForm &f)
-{
-    this->_isSigned = f._isSigned;
-    std::cout << "Copy assignment operator RobotomyRequestForm called\n";
-    return (*this);
 }
 
 RobotomyRequestForm::~RobotomyRequestForm()
@@ -43,37 +36,9 @@ RobotomyRequestForm::~RobotomyRequestForm()
     std::cout << "RobotomyRequestForm destructor called\n";
 }
 
-std::string RobotomyRequestForm::getName(void) const
-{
-    return (this->_name);
-}
-
 std::string RobotomyRequestForm::getTarget(void) const
 {
     return (this->_target);
-}
-
-bool RobotomyRequestForm::getIsSigned(void) const
-{
-    return (this->_isSigned);
-}
-
-int RobotomyRequestForm::getGradeToSign(void) const
-{
-    return (this->_gradeToSign);
-}
-
-int RobotomyRequestForm::getGradeToExec(void) const
-{
-    return (this->_gradeToExec);
-}
-
-void RobotomyRequestForm::beSigned(Bureaucrat &b)
-{
-    if (b.getGrade() <= this->getGradeToSign())
-        this->_isSigned = true;
-    else
-        throw (RobotomyRequestForm::GradeTooLowException());
 }
 
 void RobotomyRequestForm::print(std::ostream &out) const
