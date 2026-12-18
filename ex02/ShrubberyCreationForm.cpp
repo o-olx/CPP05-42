@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 18:40:19 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 14:26:01 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,7 +50,7 @@ std::string ShrubberyCreationForm::getName(void) const
 
 std::string ShrubberyCreationForm::getTarget(void) const
 {
-    return (this->_name);
+    return (this->_target);
 }
 
 bool ShrubberyCreationForm::getIsSigned(void) const
@@ -95,6 +95,8 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
 
 void ShrubberyCreationForm::action(Bureaucrat const &executor) const
 {
-    std::cout << "TEST EXECUTE FUNCTION IN SHRUBERRY\n";
-    std::cout << "Name : " << executor.getName() << "\nGrade : " << executor.getGrade() << "\n\n";
+    (void)executor;
+    std::string targetPath = this->getTarget() + "_shrubbery";
+    std::cout << "--- THIS IS WHERE OUR FILE IS GOING TO PATH : [" << targetPath << "]\n\n";
+    //std::ofstream file();
 }
