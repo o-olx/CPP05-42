@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 14:25:15 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 15:41:06 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,23 +37,46 @@
 
 int main()
 {
-  Bureaucrat oce("oce", 7);
+  Bureaucrat oce("oce", 1);
   std::cout << "\n--- THIS IS OUR BUREAUCRAT : ---\n";
   std::cout << oce << "\n";
   
-  AForm *hello = new ShrubberyCreationForm("oce");
+  AForm *shrubb = new ShrubberyCreationForm("home");
   std::cout << "\n--- THIS IS OUR FORM : ---\n";
-  std::cout << *hello << "\n";
+  std::cout << *shrubb << "\n";
+
+  AForm *robot = new RobotomyRequestForm("oce");
+  std::cout << "\n--- THIS IS OUR FORM : ---\n";
+  std::cout << *robot << "\n";
+
+  AForm *president = new PresidentialPardonForm("baro");
+  std::cout << "\n--- THIS IS OUR FORM : ---\n";
+  std::cout << *president << "\n";
   
-  std::cout << "\n--- OCE TRIES TO EXECUTE FORM (NOT SIGNED YET): ---\n";
-  oce.executeForm(*hello);
+  std::cout << "\n--- OCE TRIES TO EXECUTE ALL FORM (NOT SIGNED YET): ---\n";
+  oce.executeForm(*shrubb);
+  std::cout << std::endl;
+  oce.executeForm(*robot);
+  std::cout << std::endl;
+  oce.executeForm(*president);
   std::cout << std::endl;
   
   std::cout << "\n--- OCE TRIES TO SIGN FORM : ---\n";
-  oce.signForm(*hello);
+  oce.signForm(*shrubb);
+  std::cout << std::endl;
+  oce.signForm(*robot);
+  std::cout << std::endl;
+  oce.signForm(*president);
   std::cout << std::endl;
 
   std::cout << "\n--- OCE TRIES TO EXECUTE FORM : ---\n";
-  oce.executeForm(*hello);
+  std::cout << "- executing : [ShrubberyCreationForm]\n---\n";
+  oce.executeForm(*shrubb);
+  std::cout << std::endl;
+   std::cout << "- executing : [RobotomyRequestForm]\n---\n";
+  oce.executeForm(*robot);
+  std::cout << std::endl;
+   std::cout << "- executing : [PresidentialPardonForm]\n---\n";
+  oce.executeForm(*president);
   std::cout << std::endl;
 }
