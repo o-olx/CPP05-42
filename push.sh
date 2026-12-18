@@ -8,7 +8,9 @@ fi
 
 cd ex02
 make fclean
-rm home_shrubbery
+if [ -f "home_shrubbery" ]; then
+    rm home_shrubbery
+fi
 cd ..
 git add .
 git commit -m "$*"
