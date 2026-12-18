@@ -6,6 +6,10 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 
+cd ex02
+make fclean
+rm home_shrubbery
+cd ..
 git add .
 git commit -m "$*"
 git push git@vogsphere.42paris.fr:vogsphere/intra-uuid-0aa3c400-fe9d-4599-a46c-3585d2672f90-7402234-ocviller

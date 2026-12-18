@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 18:08:21 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:51:49 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,7 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
 void ShrubberyCreationForm::action(void) const
 {
     std::string targetPath = this->getTarget() + "_shrubbery";
-    //std::ofstream file(targetPath.c_str());
-    std::ofstream file(NULL);
+    std::ofstream file(targetPath.c_str());
     if (!file.is_open())
     {
         std::cerr << "error: can't create file <" << targetPath << ">.\n";
