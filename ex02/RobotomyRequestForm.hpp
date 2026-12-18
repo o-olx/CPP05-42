@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:06:54 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:13:56 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,13 +32,9 @@ class RobotomyRequestForm : public AForm
     RobotomyRequestForm();
     RobotomyRequestForm(std::string target);
     RobotomyRequestForm(const RobotomyRequestForm &f);
-    RobotomyRequestForm& operator=(const RobotomyRequestForm &f);
     ~RobotomyRequestForm();
 
-    
     std::string getTarget(void) const;
-
-
   
     void print(std::ostream &out) const;
     void action(Bureaucrat const & executor) const;

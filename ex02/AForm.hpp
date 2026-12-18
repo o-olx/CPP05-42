@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:39:41 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 18:18:29 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:16:04 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,10 +35,10 @@ class AForm
     virtual ~AForm() = 0;
     // a regarder
 
-    virtual std::string getName(void) const;
-    virtual bool getIsSigned(void) const;
-    virtual int getGradeToSign(void) const;
-    virtual int getGradeToExec(void) const;
+    std::string getName(void) const;
+    bool getIsSigned(void) const;
+    int getGradeToSign(void) const;
+    int getGradeToExec(void) const;
 
     virtual void beSigned(Bureaucrat &b);
     virtual bool execute(Bureaucrat const & executor) const;
