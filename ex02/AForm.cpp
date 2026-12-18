@@ -68,7 +68,7 @@ void AForm::beSigned(Bureaucrat &b)
     if (b.getGrade() <= this->getGradeToSign())
         this->_isSigned = true;
     else
-        throw (AForm::GradeTooLowException());
+        throw (Bureaucrat::GradeTooLowException());
 }
 
 bool AForm::execute(Bureaucrat const & executor) const
