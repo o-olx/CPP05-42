@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:22 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 18:37:05 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:24:09 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -25,10 +25,6 @@ class PresidentialPardonForm : public AForm
 {
     private:
     const std::string _target;
-    const std::string _name;
-    bool _isSigned;
-    const int _gradeToSign;
-    const int _gradeToExec;
         
     public:
     PresidentialPardonForm();

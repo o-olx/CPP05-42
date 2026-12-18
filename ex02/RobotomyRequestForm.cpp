@@ -6,18 +6,18 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 18:39:09 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:27:32 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "RobotomyRequestForm.hpp"
 
-RobotomyRequestForm::RobotomyRequestForm() : _target("default"), _name("RobotomyRequestForm"), _isSigned(false), _gradeToSign(72), _gradeToExec(45)
+RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45), _target("default")
 {
     std::cout << "Default RobotomyRequestForm constructor called\n";
 }
 
-RobotomyRequestForm::RobotomyRequestForm(std::string target) : _target(target), _name("RobotomyRequestForm"), _isSigned(false), _gradeToSign(72), _gradeToExec(45)
+RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("RobotomyRequestForm", 72, 45), _target(target)
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (RobotomyRequestForm::GradeTooHighException());

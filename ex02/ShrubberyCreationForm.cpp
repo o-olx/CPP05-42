@@ -6,18 +6,18 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 14:55:38 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:28:46 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ShrubberyCreationForm.hpp"
 
-ShrubberyCreationForm::ShrubberyCreationForm() : _target("default"), _name("ShrubberyCreationForm"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+ShrubberyCreationForm::ShrubberyCreationForm() : AForm("RobotomyRequestForm", 145, 137), _target("default")
 {
     std::cout << "Default ShrubberyCreationForm constructor called\n";
 }
 
-ShrubberyCreationForm::ShrubberyCreationForm(std::string target) : _target(target), _name("ShrubberyCreationForm"), _isSigned(false), _gradeToSign(145), _gradeToExec(137)
+ShrubberyCreationForm::ShrubberyCreationForm(std::string target) : AForm("RobotomyRequestForm", 145, 137), _target("default")
 {
     if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
         throw (ShrubberyCreationForm::GradeTooHighException());
