@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:54:43 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:45:16 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,6 +16,7 @@
 #include <string>
 #include <exception>
 #include <stdlib.h>
+#include <ctime>
 #include "AForm.hpp"
 #include "Bureaucrat.hpp"
 

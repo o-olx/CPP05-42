@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:39:41 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:54:20 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:46:17 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,8 +40,8 @@ class AForm
     int getGradeToSign(void) const;
     int getGradeToExec(void) const;
 
-    void beSigned(Bureaucrat &b);
-    void execute(Bureaucrat const & executor) const;
+    void beSigned(Bureaucrat const &b);
+    void execute(Bureaucrat const &executor) const;
     virtual void print(std::ostream &out) const;
     virtual void action(void) const = 0;
     

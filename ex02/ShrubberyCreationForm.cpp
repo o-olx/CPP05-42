@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:56:05 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 18:08:21 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -57,8 +57,13 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
 void ShrubberyCreationForm::action(void) const
 {
     std::string targetPath = this->getTarget() + "_shrubbery";
-    std::cout << "--- THIS IS WHERE OUR FILE IS GOING TO PATH : [" << targetPath << "]\n\n";
-    std::ofstream file(targetPath.c_str());
+    //std::ofstream file(targetPath.c_str());
+    std::ofstream file(NULL);
+    if (!file.is_open())
+    {
+        std::cerr << "error: can't create file <" << targetPath << ">.\n";
+        return;
+    }
     file << "               ,@@@@@@@," << std::endl;
     file << "       ,,,.   ,@@@@@@/@@,  .oo8888o." << std::endl;
     file << "    ,&%%&%&&%,@@@@@/@@@@@@,8888\\88/8o" << std::endl;
@@ -69,4 +74,5 @@ void ShrubberyCreationForm::action(void) const
     file << "       |o|        | |         | |" << std::endl;
     file << "       |.|        | |         | |" << std::endl;
     file << "    \\\\/ ._\\//_/__/  ,\\_//__\\\\/.  \\_//__/_" << std::endl;
+    file.close();
 }

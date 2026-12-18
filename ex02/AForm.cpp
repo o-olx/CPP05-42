@@ -63,7 +63,7 @@ int AForm::getGradeToExec(void) const
     return (this->_gradeToExec);
 }
 
-void AForm::beSigned(Bureaucrat &b)
+void AForm::beSigned(Bureaucrat const &b)
 {
     if (b.getGrade() <= this->getGradeToSign())
         this->_isSigned = true;
@@ -71,7 +71,7 @@ void AForm::beSigned(Bureaucrat &b)
         throw (Bureaucrat::GradeTooLowException());
 }
 
-void AForm::execute(Bureaucrat const & executor) const
+void AForm::execute(Bureaucrat const &executor) const
 {
     if (this->getIsSigned() == false)
         throw AForm::FormNotSigned();
@@ -82,7 +82,7 @@ void AForm::execute(Bureaucrat const & executor) const
 
 void AForm::action(void) const
 {
-    
+
 }
 
 void AForm::print(std::ostream &out) const
