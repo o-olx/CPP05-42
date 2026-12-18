@@ -6,7 +6,7 @@ if [ $# -eq 0 ]; then
     exit 1
 fi
 
-cd ex02
+cd ex03
 make fclean
 if [ -f "home_shrubbery" ]; then
     rm home_shrubbery
