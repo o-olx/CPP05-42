@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:17 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 15:41:06 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 16:15:40 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -73,10 +73,14 @@ int main()
   std::cout << "- executing : [ShrubberyCreationForm]\n---\n";
   oce.executeForm(*shrubb);
   std::cout << std::endl;
-   std::cout << "- executing : [RobotomyRequestForm]\n---\n";
+  std::cout << "- executing : [RobotomyRequestForm]\n---\n";
   oce.executeForm(*robot);
   std::cout << std::endl;
-   std::cout << "- executing : [PresidentialPardonForm]\n---\n";
+  std::cout << "- executing : [PresidentialPardonForm]\n---\n";
   oce.executeForm(*president);
   std::cout << std::endl;
+  
+  delete shrubb;
+  delete robot;
+  delete president;
 }
