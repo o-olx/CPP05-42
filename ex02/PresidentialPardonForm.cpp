@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:06:15 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:56:27 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,6 @@ PresidentialPardonForm::PresidentialPardonForm() : AForm("PresidentialPardonForm
 
 PresidentialPardonForm::PresidentialPardonForm(std::string target) : AForm("PresidentialPardonForm", 25, 5), _target(target)
 {
-    if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
-        throw (PresidentialPardonForm::GradeTooHighException());
-    if (this->getGradeToSign() > 150 || this->getGradeToExec() > 150)
-        throw (PresidentialPardonForm::GradeTooLowException());
     std::cout << "PresidentialPardonForm constructor called\n";
 }
 
@@ -58,8 +54,7 @@ std::ostream &operator<<(std::ostream &out, const PresidentialPardonForm &f)
     return (out);
 }
 
-void PresidentialPardonForm::action(Bureaucrat const &executor) const
+void PresidentialPardonForm::action(void) const
 {
-    (void)executor;
     std::cout << this->getTarget() << " has been pardoned by Zaphod Beeblebrox.\n";
 }

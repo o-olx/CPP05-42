@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/17 10:39:41 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:21:14 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:54:20 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,16 +41,16 @@ class AForm
     int getGradeToExec(void) const;
 
     void beSigned(Bureaucrat &b);
-    bool execute(Bureaucrat const & executor) const;
+    void execute(Bureaucrat const & executor) const;
     virtual void print(std::ostream &out) const;
-    virtual void action(Bureaucrat const & executor) const;
+    virtual void action(void) const = 0;
     
     class GradeTooHighException : public std::exception
     {
         public:
         virtual const char* what() const throw()
         {
-            return ("AForm grade is too high!\n");
+            return ("grade required is too high!\n");
         }
     };
     class GradeTooLowException : public std::exception
@@ -58,7 +58,7 @@ class AForm
         public:
         virtual const char* what() const throw()
         {
-            return ("AForm grade is too low!\n");
+            return ("grade required is too low!\n");
         }
     };
     class FormNotSigned : public std::exception

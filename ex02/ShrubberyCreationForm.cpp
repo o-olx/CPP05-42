@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:30 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:09:05 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:56:05 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,6 @@ ShrubberyCreationForm::ShrubberyCreationForm() : AForm("ShrubberyCreationForm", 
 
 ShrubberyCreationForm::ShrubberyCreationForm(std::string target) : AForm("ShrubberyCreationForm", 145, 137), _target(target)
 {
-    if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
-        throw (ShrubberyCreationForm::GradeTooHighException());
-    if (this->getGradeToSign() > 150 || this->getGradeToExec() > 150)
-        throw (ShrubberyCreationForm::GradeTooLowException());
     std::cout << "ShrubberyCreationForm constructor called\n";
 }
 
@@ -58,9 +54,8 @@ std::ostream &operator<<(std::ostream &out, const ShrubberyCreationForm &f)
     return (out);
 }
 
-void ShrubberyCreationForm::action(Bureaucrat const &executor) const
+void ShrubberyCreationForm::action(void) const
 {
-    (void)executor;
     std::string targetPath = this->getTarget() + "_shrubbery";
     std::cout << "--- THIS IS WHERE OUR FILE IS GOING TO PATH : [" << targetPath << "]\n\n";
     std::ofstream file(targetPath.c_str());

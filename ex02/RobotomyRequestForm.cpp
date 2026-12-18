@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:06:10 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:56:16 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,10 +19,6 @@ RobotomyRequestForm::RobotomyRequestForm() : AForm("RobotomyRequestForm", 72, 45
 
 RobotomyRequestForm::RobotomyRequestForm(std::string target) : AForm("RobotomyRequestForm", 72, 45), _target(target)
 {
-    if (this->getGradeToSign() < 1 || this->getGradeToExec() < 1)
-        throw (RobotomyRequestForm::GradeTooHighException());
-    if (this->getGradeToSign() > 150 || this->getGradeToExec() > 150)
-        throw (RobotomyRequestForm::GradeTooLowException());
     std::cout << "RobotomyRequestForm constructor called\n";
 }
 
@@ -58,9 +54,8 @@ std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &f)
     return (out);
 }
 
-void RobotomyRequestForm::action(Bureaucrat const &executor) const
+void RobotomyRequestForm::action(void) const
 {
-    (void)executor;
     srand(static_cast<unsigned int>(time(0)));
     int robotize = std::rand() % 2;
     std::cout << "/!\\ *Drilling noises* /!\\\n";

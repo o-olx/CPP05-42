@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:13:56 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:54:43 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,24 +37,7 @@ class RobotomyRequestForm : public AForm
     std::string getTarget(void) const;
   
     void print(std::ostream &out) const;
-    void action(Bureaucrat const & executor) const;
-
-    class GradeTooHighException : public std::exception
-    {
-        public:
-        virtual const char* what() const throw()
-        {
-            return ("RobotomyRequestForm grade is too high!\n");
-        }
-    };
-    class GradeTooLowException : public std::exception
-    {
-        public:
-        virtual const char* what() const throw()
-        {
-            return ("RobotomyRequestForm grade is too low!\n");
-        }
-    };
+    void action(void) const;
 };
 
 std::ostream &operator<<(std::ostream &out, const RobotomyRequestForm &f);

@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 16:13:19 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/18 17:44:25 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -93,6 +93,13 @@ std::ostream &operator<<(std::ostream &out, const Bureaucrat &b)
 
 void Bureaucrat::executeForm(AForm const &form) const
 {
-    if (form.execute(*this) == true)
+    try
+    {
+        form.execute(*this);
         std::cout << this->getName() << " executed " << form.getName() << "\n";
+    }
+    catch (std::exception &e)
+    {
+        std::cout << "error: can't execute form because " << e.what() << "\n";
+    }   
 }
