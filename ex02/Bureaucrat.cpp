@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 17:44:25 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:28:51 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -102,4 +102,14 @@ void Bureaucrat::executeForm(AForm const &form) const
     {
         std::cout << "error: can't execute form because " << e.what() << "\n";
     }   
+}
+
+const char* Bureaucrat::GradeTooHighException::what() const throw()
+{
+    return ("bureaucrat grade is too high!");
+}
+
+const char* Bureaucrat::GradeTooLowException::what() const throw()
+{
+    return ("bureaucrat grade is too low!");
 }

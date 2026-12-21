@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 17:09:27 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 18:45:16 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:11:24 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,6 @@ class RobotomyRequestForm : public AForm
     private:
     const std::string _target;
 
-        
     public:
     RobotomyRequestForm();
     RobotomyRequestForm(std::string target);

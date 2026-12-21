@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:24:34 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:24:39 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:31:29 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void AForm::beSigned(Bureaucrat const &b)
     if (b.getGrade() <= this->getGradeToSign())
         this->_isSigned = true;
     else
-        throw (AForm::GradeTooLowException());
+        throw (AForm::GradeTooHighException());
 }
 
 void AForm::execute(Bureaucrat const &executor) const
@@ -76,13 +76,13 @@ void AForm::execute(Bureaucrat const &executor) const
     if (this->getIsSigned() == false)
         throw AForm::FormNotSigned();
     if (this->getGradeToExec() < executor.getGrade())
-        throw AForm::GradeTooLowException();
+        throw AForm::GradeTooHighException();
     this->action();
 }
 
 void AForm::action(void) const
 {
-
+    
 }
 
 void AForm::print(std::ostream &out) const
@@ -100,4 +100,19 @@ std::ostream &operator<<(std::ostream &out, const AForm &f)
 {
     f.print(out);
     return (out);
+}
+
+const char* AForm::GradeTooLowException::what() const throw()
+{
+    return ("form grade is too low!");
+}
+
+const char* AForm::GradeTooHighException::what() const throw()
+{
+    return ("grade required by form is too high!");
+}
+
+const char* AForm::FormNotSigned::what() const throw()
+{
+    return ("form is not signed yet.");
 }

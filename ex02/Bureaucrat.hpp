@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:39 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/17 18:02:56 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:29:04 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,18 +44,12 @@ class Bureaucrat
     class GradeTooHighException : public std::exception
     {
         public:
-        virtual const char* what() const throw()
-        {
-            return ("bureaucrat grade is too high!\n");
-        }
+        virtual const char* what() const throw();
     };
     class GradeTooLowException : public std::exception
     {
         public:
-        virtual const char* what() const throw()
-        {
-            return ("bureaucrat grade is too low!\n");
-        }
+        virtual const char* what() const throw();
     };
 };
 
