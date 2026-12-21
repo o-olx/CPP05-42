@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:37 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 09:38:18 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:54:46 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,4 +89,17 @@
 int main()
 {
   Intern randomIntern;
+  Bureaucrat oce("oce", 5);
+  AForm *newForm = NULL;
+  
+  std::cout << "\n\n--- VOICI NOTRE BUREAUCRAT OCE : ---\n" << oce << "\n";
+  std::cout << "\n\n--- DEMANDONS A L'INTERN DE CREER UN FORM : ---\n";
+  newForm = randomIntern.makeForm("shrubbery creation", "pomme");
+  if (newForm)
+  {
+    std::cout << "\n\n--- APERCU DU FORM CREE : ---\n" << *newForm << "\n";
+    std::cout << "\n\n--- ON VA MAINTENANT ESSAYER DE SIGNER PUIS EXEC AVEC OCE BUREAUCRAT : ---\n";
+    oce.signForm(*newForm);
+    oce.executeForm(*newForm);
+  }
 }
