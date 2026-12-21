@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:19 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:26:21 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:44:30 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,4 +100,19 @@ std::ostream &operator<<(std::ostream &out, const AForm &f)
 {
     f.print(out);
     return (out);
+}
+
+const char* AForm::GradeTooLowException::what() const throw()
+{
+    return ("form grade is too low!");
+}
+
+const char* AForm::GradeTooHighException::what() const throw()
+{
+    return ("grade required by form is too high!");
+}
+
+const char* AForm::FormNotSigned::what() const throw()
+{
+    return ("form is not signed yet.");
 }

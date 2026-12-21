@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:24 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:26:26 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:44:59 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,26 +48,17 @@ class AForm
     class GradeTooHighException : public std::exception
     {
         public:
-        virtual const char* what() const throw()
-        {
-            return ("form grade is too high!\n");
-        }
+        virtual const char* what() const throw();
     };
     class GradeTooLowException : public std::exception
     {
         public:
-        virtual const char* what() const throw()
-        {
-            return ("grade required by form is too high!\n");
-        }
+        virtual const char* what() const throw();
     };
     class FormNotSigned : public std::exception
     {
         public:
-        virtual const char* what() const throw()
-        {
-            return ("form is not signed yet.\n");
-        }
+        virtual const char* what() const throw();
     };
 };
 
