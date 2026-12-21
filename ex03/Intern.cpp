@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:35:06 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 11:34:33 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:12:26 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,32 +38,43 @@ Intern::~Intern()
     std::cout << "Intern destructor called\n";
 }
 
+AForm *Intern::makeShrubbery(std::string formTarget)
+{
+    AForm *newForm = new ShrubberyCreationForm(formTarget);
+    std::cout << "Intern creates Shrubbery Creation form.\n";
+    return (newForm);
+}
+
+AForm *Intern::makeRobotomy(std::string formTarget)
+{
+    AForm *newForm = new RobotomyRequestForm(formTarget);
+    std::cout << "Intern creates Robotomy Request form.\n";
+    return (newForm);
+}
+
+AForm *Intern::makePresidential(std::string formTarget)
+{
+    AForm *newForm = new PresidentialPardonForm(formTarget);
+    std::cout << "Intern creates Presidential Pardon form.\n";
+    return (newForm);
+}
+
+
 AForm *Intern::makeForm(std::string formName, std::string formTarget)
 {
     AForm *newForm = NULL;
     std::string forms[3] = {"shrubbery creation", "robotomy request", "presidential pardon"};
+    AForm *(Intern::*functions[3])(std::string) = {&Intern::makeShrubbery, &Intern::makeRobotomy, &Intern::makePresidential};
     int i = 0;
     while (i < 3)
     {
         if (formName == forms[i])
-            break;
+        {
+            newForm = (this->*functions[i])(formTarget);
+            return (newForm);
+        }
         i++;
     }
-    switch (i)
-    {
-    case 0:
-        newForm = new ShrubberyCreationForm(formTarget);
-        break;
-    case 1:
-        newForm = new RobotomyRequestForm(formTarget);
-        break;
-    case 2:
-        newForm = new PresidentialPardonForm(formTarget);
-        break;
-    default:
-        std::cout << "error: parameter given doesn't match any forms.\n";
-        return (NULL);
-    }
-    std::cout << "Intern creates " << forms[i] << " form.\n";
+    std::cout << "error: provided form name doesn't exist. please, try again.\n";
     return (newForm);
 }

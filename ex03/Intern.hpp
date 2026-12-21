@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:35:08 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 09:24:35 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:01:55 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,4 +28,7 @@ class Intern
     ~Intern();
 
     AForm *makeForm(std::string formName, std::string formTarget);
+    AForm *makeShrubbery(std::string formTarget);
+    AForm *makeRobotomy(std::string formTarget);
+    AForm *makePresidential(std::string formTarget);
 };

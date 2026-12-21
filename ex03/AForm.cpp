@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:19 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 11:44:30 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:14:21 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -76,7 +76,7 @@ void AForm::execute(Bureaucrat const &executor) const
     if (this->getIsSigned() == false)
         throw AForm::FormNotSigned();
     if (this->getGradeToExec() < executor.getGrade())
-        throw AForm::GradeTooLowException();
+        throw AForm::GradeTooHighException();
     this->action();
 }
 
