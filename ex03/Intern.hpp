@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:35:08 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:44:27 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:24:35 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 #include <iostream>
 #include <string>
 #include <exception>
+#include "AForm.hpp"
 
 class Intern
 {
@@ -26,5 +27,5 @@ class Intern
     Intern& operator=(const Intern &i);
     ~Intern();
 
-    void makeForm(std::string formName, std::string formTarget);
+    AForm *makeForm(std::string formName, std::string formTarget);
 };

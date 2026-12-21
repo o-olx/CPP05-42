@@ -6,11 +6,14 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:35:06 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:53:41 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:36:51 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "Intern.hpp"
+#include "ShrubberyCreationForm.hpp"
+#include "RobotomyRequestForm.hpp"
+#include "PresidentialPardonForm.hpp"
 
 Intern::Intern()
 {
@@ -35,9 +38,10 @@ Intern::~Intern()
     std::cout << "Intern destructor called\n";
 }
 
-void Intern::makeForm(std::string formName, std::string formTarget)
+AForm *Intern::makeForm(std::string formName, std::string formTarget)
 {
-    std::string forms[3] = {"test", "test2", "test3"};
+    AForm *newForm = NULL;
+    std::string forms[3] = {"shrubbery creation", "robotomy request", "presidential pardon"};
     int i = 0;
     while (i < 3)
     {
@@ -45,5 +49,20 @@ void Intern::makeForm(std::string formName, std::string formTarget)
             break;
         i++;
     }
-    (void)formTarget;
+    switch (i)
+    {
+    case 0:
+        newForm = new ShrubberyCreationForm(formTarget);
+        break;
+    case 1:
+        newForm = new RobotomyRequestForm(formTarget);
+        break;
+    case 2:
+        newForm = new PresidentialPardonForm(formTarget);
+        break;
+    default:
+        std::cout << "error!\n";
+        break;
+    }
+    return (newForm);
 }

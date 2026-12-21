@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:37 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/18 19:52:39 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 09:38:18 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -88,6 +88,5 @@
 
 int main()
 {
-  Intern bob;
-  bob.makeForm("testedew", "osef");
+  Intern randomIntern;
 }
