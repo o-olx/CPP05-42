@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:37 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 10:00:19 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 11:37:35 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,12 +89,12 @@
 int main()
 {
   Intern randomIntern;
-  Bureaucrat oce("oce", 5);
+  Bureaucrat oce("Nono", 5);
   AForm *newForm = NULL;
   
   std::cout << "\n\n--- VOICI NOTRE BUREAUCRAT OCE : ---\n" << oce << "\n";
   std::cout << "\n\n--- DEMANDONS A L'INTERN DE CREER UN FORM : ---\n";
-  newForm = randomIntern.makeForm("presidential pardon", "pomme");
+  newForm = randomIntern.makeForm("robotomy request", "nono");
   if (newForm)
   {
     std::cout << "\n\n--- APERCU DU FORM CREE : ---\n" << *newForm << "\n";
