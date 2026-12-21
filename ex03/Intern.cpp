@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:35:06 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 09:36:51 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:00:59 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -61,8 +61,9 @@ AForm *Intern::makeForm(std::string formName, std::string formTarget)
         newForm = new PresidentialPardonForm(formTarget);
         break;
     default:
-        std::cout << "error!\n";
-        break;
+        std::cout << "error: parameter given doesn't match any forms.\n";
+        return (NULL);
     }
+    std::cout << "Intern creates " << forms[i] << " form.\n";
     return (newForm);
 }

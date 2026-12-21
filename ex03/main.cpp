@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 19:26:37 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 09:54:46 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:00:19 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -94,7 +94,7 @@ int main()
   
   std::cout << "\n\n--- VOICI NOTRE BUREAUCRAT OCE : ---\n" << oce << "\n";
   std::cout << "\n\n--- DEMANDONS A L'INTERN DE CREER UN FORM : ---\n";
-  newForm = randomIntern.makeForm("shrubbery creation", "pomme");
+  newForm = randomIntern.makeForm("presidential pardon", "pomme");
   if (newForm)
   {
     std::cout << "\n\n--- APERCU DU FORM CREE : ---\n" << *newForm << "\n";
@@ -102,4 +102,5 @@ int main()
     oce.signForm(*newForm);
     oce.executeForm(*newForm);
   }
+  delete newForm;
 }
