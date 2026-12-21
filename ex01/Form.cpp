@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 12:17:20 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/21 10:50:38 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:52:16 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,7 +68,7 @@ void Form::beSigned(Bureaucrat &b)
     if (b.getGrade() <= this->getGradeToSign())
         this->_isSigned = true;
     else
-        throw (Form::GradeTooLowException());
+        throw (Form::GradeTooHighException());
 }
 
 const char* Form::GradeTooHighException::what() const throw()
