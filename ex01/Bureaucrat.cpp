@@ -6,7 +6,7 @@
 /*   By: ocviller <ocviller@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/05 02:44:26 by ocviller          #+#    #+#             */
-/*   Updated: 2026/12/16 16:59:35 by ocviller         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:44:42 by ocviller         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,4 +89,14 @@ std::ostream &operator<<(std::ostream &out, const Bureaucrat &b)
 {
     out << b.getName() << ", bureaucrat grade " << b.getGrade() << ".\n";
     return (out);
+}
+
+const char* Bureaucrat::GradeTooHighException::what() const throw()
+{
+    return ("error: bureaucrat grade is too high!");
+}
+
+const char* Bureaucrat::GradeTooLowException::what() const throw()
+{
+    return ("error: bureaucrat grade is too low!");
 }
